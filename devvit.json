@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "third-man-daily",
+  "post": {
+    "dir": "dist/client",
+    "entrypoints": {
+      "default": {
+        "entry": "index.html"
+      }
+    }
+  },
+  "server": {
+    "dir": "dist/server",
+    "entry": "index.js"
+  },
+  "permissions": {
+    "redis": true,
+    "reddit": {
+      "enable": true,
+      "scope": "user"
+    }
+  },
+  "scripts": {
+    "dev": "npm run build",
+    "build": "npm run build"
+  },
+  "menu": {
+    "items": [
+      {
+        "label": "Create THIRD MAN Daily Post",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/create-game-post"
+      }
+    ]
+  },
+  "dev": {
+    "subreddit": "next_pleaser_dev"
+  }
+}
